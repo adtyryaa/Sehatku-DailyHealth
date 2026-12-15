@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SehatKu: website sederhana untuk membantu memantau kebiasaan hidup sehat harian.">
+  <title>SehatKu - Pantau Kebiasaan Sehatmu</title>
+  <link rel="stylesheet" href="style (1).css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#beranda" class="logo">Sehat<span>Ku</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
+    <nav id="nav">
+      <a href="#bmi">BMI</a>
+      <a href="#air">Air Minum</a>
+      <a href="#tidur">Tidur</a>
+      <a href="#tips">Tips</a>
+      <a href="#sumber">Sumber</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="beranda" class="hero">
+      <div class="hero-text">
+        <p class="badge">Tugas Besar Pemrograman Internet</p>
+        <h1>Mulai sehat dari kebiasaan kecil setiap hari.</h1>
+        <p>SehatKu membantu kamu cek BMI, memantau air minum, dan mengatur jam tidur. Semua langsung di browser, tanpa daftar akun.</p>
+        <a class="btn" href="#bmi">Mulai Cek Sekarang</a>
+      </div>
+      <div class="hero-card">
+        <h2>Tips Hari Ini</h2>
+        <p id="tipHariIni">Memuat tips...</p>
+        <small id="tanggalHariIni"></small>
+      </div>
+    </section>
+
+    <!-- BMI -->
+    <section id="bmi" class="section">
+      <h2>Kalkulator BMI</h2>
+      <p class="sub">Body Mass Index (BMI) adalah gambaran kasar hubungan berat dan tinggi badan.</p>
+      <div class="grid-2">
+        <form id="bmiForm" class="card" novalidate>
+          <label for="berat">Berat badan (kg)</label>
+          <input type="number" id="berat" min="1" max="400" step="0.1" placeholder="contoh: 55" required>
+
+          <label for="tinggi">Tinggi badan (cm)</label>
+          <input type="number" id="tinggi" min="50" max="260" step="0.1" placeholder="contoh: 165" required>
+
+          <p class="error" id="bmiError" role="alert"></p>
+          <button type="submit" class="btn">Hitung BMI</button>
+        </form>
+
+        <div class="card result" id="bmiHasil" aria-live="polite">
+          <p class="muted">Hasil akan muncul di sini.</p>
+        </div>
+      </div>
+      <p class="note">Kategori mengacu pada klasifikasi BMI Asia-Pasifik (WHO/IASO/IOTF, 2000). BMI hanya alat skrining, bukan diagnosis. Untuk penilaian yang tepat, konsultasikan ke tenaga kesehatan.</p>
+    </section>
+
+    <!-- AIR MINUM -->
+    <section id="air" class="section alt">
+      <h2>Pelacak Air Minum</h2>
+      <p class="sub">Target patokan umum: 8 gelas (±2 liter) per hari. Kebutuhan tiap orang bisa berbeda tergantung aktivitas, cuaca, dan kondisi tubuh.</p>
+      <div class="card water">
+        <div class="glass" aria-hidden="true"><div class="fill" id="waterFill"></div></div>
+        <div class="water-info">
+          <p class="big"><span id="waterCount">0</span> / 8 gelas</p>
+          <p id="waterMsg" class="muted">Yuk mulai minum!</p>
+          <div class="btn-row">
+            <button class="btn" id="waterAdd">+ Tambah Gelas</button>
+            <button class="btn ghost" id="waterMinus">− Kurangi</button>
+            <button class="btn ghost" id="waterReset">Reset</button>
+          </div>
+          <h3>7 Hari Terakhir</h3>
+          <div class="history" id="waterHistory"></div>
+        </div>
+      </div>
+      <p class="note">Data tersimpan di browser kamu (localStorage), jadi tidak hilang saat halaman di-refresh.</p>
+    </section>
+
+    <!-- TIDUR -->
+    <section id="tidur" class="section">
+      <h2>Kalkulator Jam Tidur</h2>
+      <p class="sub">Pilih jam kamu harus bangun, lalu lihat rekomendasi jam tidurnya.</p>
+      <div class="grid-2">
+        <form id="tidurForm" class="card">
+          <label for="jamBangun">Jam bangun</label>
+          <input type="time" id="jamBangun" value="05:00" required>
+          <button type="submit" class="btn">Hitung Jam Tidur</button>
+        </form>
+        <div class="card" id="tidurHasil" aria-live="polite">
+          <p class="muted">Rekomendasi akan muncul di sini.</p>
+        </div>
+      </div>
+      <p class="note">Perhitungan memakai perkiraan siklus tidur ±90 menit dan ±15 menit waktu untuk terlelap. Ini hanya perkiraan. Orang dewasa umumnya disarankan tidur minimal 7 jam per malam (CDC).</p>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="section alt">
+      <h2>Tips Hidup Sehat</h2>
+      <div class="filters" id="filters">
+        <button class="chip active" data-kat="semua">Semua</button>
+        <button class="chip" data-kat="nutrisi">Nutrisi</button>
+        <button class="chip" data-kat="aktivitas">Aktivitas</button>
+        <button class="chip" data-kat="mental">Mental</button>
+        <button class="chip" data-kat="tidur">Tidur</button>
+      </div>
+      <div class="tips-grid" id="tipsGrid"></div>
+    </section>
+
+    <!-- SUMBER -->
+    <section id="sumber" class="section">
+      <h2>Sumber Informasi</h2>
+      <ul class="sources">
+        <li>WHO Regional Office for the Western Pacific, IASO &amp; IOTF (2000). <em>The Asia-Pacific perspective: redefining obesity and its treatment.</em> Sydney: Health Communications Australia.</li>
+        <li>WHO Expert Consultation (2004). <em>Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies.</em> The Lancet, 363(9403), 157–163. <a href="https://pubmed.ncbi.nlm.nih.gov/14726171/" target="_blank" rel="noopener">PubMed</a></li>
+        <li>WHO. <em>Physical activity</em> (fact sheet): <a href="https://www.who.int/news-room/fact-sheets/detail/physical-activity" target="_blank" rel="noopener">who.int</a></li>
+        <li>WHO. <em>Healthy diet</em> (fact sheet): <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">who.int</a></li>
+        <li>CDC. <em>FastStats: Sleep in Adults</em>: <a href="https://www.cdc.gov/sleep/data-and-statistics/adults.html" target="_blank" rel="noopener">cdc.gov</a></li>
+        <li>Sleep Foundation. <em>Stages of Sleep</em> (siklus tidur): <a href="https://www.sleepfoundation.org/stages-of-sleep" target="_blank" rel="noopener">sleepfoundation.org</a></li>
+        <li>WHO. <em>Mental health: strengthening our response</em>: <a href="https://www.who.int/news-room/fact-sheets/detail/mental-health-strengthening-our-response" target="_blank" rel="noopener">who.int</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="tahun"></span> SehatKu. Aditya Raya Putra Andriyanto 2507320.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
